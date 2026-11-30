@@ -47,6 +47,12 @@ eginez gero, pushak ez du aurrera egingo.
 
 ### 3.2 Adar-babesa GitHub-en (merge-a blokeatu)
 
+> **Egoera:** konfiguratuta dago. Ruleset-aren izena **`CI berdea derrigorrezkoa`**
+> da (`dev` eta `main` adarretan). Derrigorrezko checks:
+> `Testak (ubuntu)` eta `Bezeroa WPF (Windows)`. Zuzeneko push-a eta merge-a
+> blokeatzen dira checks berdeak ez badira. Hona hemen nola konfiguratu
+> eskuz, behar izanez gero:
+
 1. GitHub → **Settings → Branches → Add branch ruleset** (edo *Branch
    protection rule*).
 2. Babestu `main` eta `dev`.
