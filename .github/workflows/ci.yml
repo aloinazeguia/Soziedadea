@@ -1,11 +1,8 @@
 name: CI — Testak
 
-# Push bakoitzean testak exekutatzen dira. Pull requestetan derrigorrezko
-# egiaztapena bihurtzeko, adarrak babestu eta "Testak (ubuntu)" eta
-# "Bezeroa WPF (Windows)" status check-ak aktibatu (docs/GITHUB_ACTIONS.md).
+# CI osoa: pull requestetan testak + WPF bezeroaren konpilazioa.
+# Push bakoitzeko test unitarioak .github/workflows/unit-tests.yml-en daude.
 on:
-  push:
-    branches: ["**"]
   pull_request:
     branches: [main, dev]
   workflow_dispatch:

@@ -17,18 +17,16 @@ interfaze grafikoaren gainean egiten; CI-k Windows-en konpilatzen du bezeroa.
 
 ## 2. CI pipeline-a
 
-`.github/workflows/ci.yml` fitxategiak bi lan exekutatzen ditu:
+Bi workflow daude:
 
-| Lana | Runnerra | Zer egiten du |
+| Workflow | Abiarazlea | Zer egiten du |
 |---|---|---|
-| `Testak (ubuntu)` | `ubuntu-latest` | Test-proiektua konpilatu eta 66 test exekutatu, estaldura eta TRX emaitzak artefaktu gisa gordeta |
-| `Bezeroa WPF (Windows)` | `windows-latest` | Soluzio osoa konpilatu, WPF bezeroa barne |
+| `.github/workflows/unit-tests.yml` | `push` (edozein adar) | Test unitarioak exekutatu (`Unit Tests`) |
+| `.github/workflows/ci.yml` | `pull_request` (`main`, `dev`) eta eskuzkoa | `Testak (ubuntu)`: build + 66 test + estaldura; `Bezeroa WPF (Windows)`: soluzio osoa konpilatu |
 
-Abiarazleak:
-
-- `push`: edozein adarretara.
-- `pull_request`: `main` eta `dev` adarretara.
-- `workflow_dispatch`: eskuz GitHubetik.
+Push bakoitzak test unitarioak exekutatzen ditu; PR batek, berriz, CI osoa
+(testak eta WPF bezeroaren konpilazioa). Horrela ez dira testak bitan
+exekutatzen push batean.
 
 ## 3. Pusha ez dadin pasa testak gainditu arte
 
