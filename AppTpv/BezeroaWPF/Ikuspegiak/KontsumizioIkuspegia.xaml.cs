@@ -14,6 +14,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
+
 using BezeroaWPF.Zerbitzuak;
 
 namespace BezeroaWPF.Ikuspegiak;
