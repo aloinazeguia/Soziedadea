@@ -12,6 +12,8 @@
 # Generated output
 dist/
 coverage/
+TestResults/
+*.trx
 
 # .NET build artifacts
 bin/

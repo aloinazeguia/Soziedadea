@@ -1,0 +1,88 @@
+name: CI — Testak
+
+# Push bakoitzean testak exekutatzen dira. Pull requestetan derrigorrezko
+# egiaztapena bihurtzeko, adarrak babestu eta "Testak (ubuntu)" eta
+# "Bezeroa WPF (Windows)" status check-ak aktibatu (docs/GITHUB_ACTIONS.md).
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  CI: true
+
+jobs:
+  testak:
+    name: Testak (ubuntu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Kodea deskargatu
+        uses: actions/checkout@v4
+
+      - name: .NET 10 instalatu
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+          cache: true
+          cache-dependency-path: "**/*.csproj"
+
+      - name: Mendekotasunak berreskuratu
+        run: dotnet restore AppTpv/ZerbitzariaTPV.Testak/ZerbitzariaTPV.Testak.csproj
+
+      - name: Test-proiektua konpilatu
+        run: >
+          dotnet build AppTpv/ZerbitzariaTPV.Testak/ZerbitzariaTPV.Testak.csproj
+          -c Release --no-restore
+
+      - name: Testak exekutatu
+        run: >
+          dotnet test AppTpv/ZerbitzariaTPV.Testak/ZerbitzariaTPV.Testak.csproj
+          -c Release --no-build --nologo
+          --logger "trx;LogFileName=testak.trx"
+          --results-directory TestResults
+          --collect:"XPlat Code Coverage"
+
+      - name: Emaitzak eta estaldura gorde
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-emaitzak
+          path: TestResults/
+          if-no-files-found: warn
+          retention-days: 7
+
+  bezeroa:
+    name: Bezeroa WPF (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Kodea deskargatu
+        uses: actions/checkout@v4
+
+      - name: .NET 10 instalatu
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+          cache: true
+          cache-dependency-path: "**/*.csproj"
+
+      - name: Soluzio osoa berreskuratu
+        run: dotnet restore AppTpv/AppTpv.slnx
+
+      - name: Soluzio osoa konpilatu
+        run: dotnet build AppTpv/AppTpv.slnx -c Release --no-restore
