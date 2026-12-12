@@ -1,5 +1,7 @@
 # AppTpv — Elkarte gastronomikorako TPV sistema
 
+[![CI — Testak](https://github.com/aloinazeguia/Soziedadea/actions/workflows/ci.yml/badge.svg)](https://github.com/aloinazeguia/Soziedadea/actions/workflows/ci.yml)
+
 WID + ZPP **1. Ebaluaketako Erronka**rako garatutako salmenta-puntu (TPV) sistema.
 Bezero-zerbitzari arkitektura, TCP konexioa eta SQLite datu-basea erabiltzen ditu.
 Bezeroaren interfazeak WPF/XAML-ekin daude eginda (`BezeroaWPF` proiektua).
@@ -11,11 +13,13 @@ mahaien mapa eta erreserben zerrenda automatikoki freskatzeko.
 
 | Karpeta / fitxategia | Edukia |
 |---|---|
-| `AppTpv.slnx` | Soluzioa: bi proiektu |
+| `AppTpv.slnx` | Soluzioa: hiru proiektu |
 | `ZerbitzariaTPV/` | Zerbitzaria: TCP, saioak, negozio-logika, SQLite |
+| `ZerbitzariaTPV.Testak/` | Test automatikoak (xUnit): autentikazioa, rolak, izakinak, erreserbak, eskaerak |
 | `BezeroaWPF/` | Bezeroa: 6 interfazeak XAML-en, mahaien mapa barne (`Leihoak/`, `Ikuspegiak/`) |
 | `docs/PROTOCOLO.md` | TCP protokoloa (gako euskaldunak) |
 | `docs/PLAN.md` | Garapen-plana eta proben frogak |
+| `docs/GITHUB_ACTIONS.md` | **CI, testak eta adar-babesa** |
 | `docs/GIDA_TEKNIKOA.md` | **Gida teknikoa** |
 | `docs/GIDA_ADMIN.md` | **Administratzailearen gida** |
 | `docs/GIDA_ERABILTZAILEA.md` | **Erabiltzailearen gida** |
@@ -86,6 +90,22 @@ Horrez gain, 15 erabiltzaile sortu berri daude (`pasahitza: 1234`), adibidez
 Bezeroak `LeihoNagusia` leihoa irekitzen du; bertan rolaren arabera
 pestaña batzuk ikusgai egongo dira.
 
+## Testak eta CI
+
+```bash
+cd AppTpv
+dotnet test ZerbitzariaTPV.Testak/ZerbitzariaTPV.Testak.csproj
+```
+
+GitHub Actions-ek push bakoitzean exekutatzen ditu testak (`.github/workflows/ci.yml`).
+Pusha lokalean blokeatzeko, aktibatu pre-push hook-a behin bakarrik:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Xehetasunak: [docs/GITHUB_ACTIONS.md](docs/GITHUB_ACTIONS.md).
+
 ## Datu-basea
 
 - Motorra: **SQLite** (`Microsoft.Data.Sqlite`), fitxategia:
@@ -125,6 +145,7 @@ martxan badago, erabili SQLite-ren backup mekanismoa (WAL modua dago aktibatuta)
 ## Dokumentazio gehiago
 
 - [Gida teknikoa](docs/GIDA_TEKNIKOA.md)
+- [GitHub Actions, testak eta adar-babesa](docs/GITHUB_ACTIONS.md)
 - [Administratzailearen gida](docs/GIDA_ADMIN.md)
 - [Erabiltzailearen gida](docs/GIDA_ERABILTZAILEA.md)
 - [Aurkezpena: zerbitzuak, prozesuak, hariak eta socketak](docs/AURKEZPENA_ZERBITZUAK_PROZESUAK_HARIAK_SOCKETAK.md)

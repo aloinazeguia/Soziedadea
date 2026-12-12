@@ -1,0 +1,41 @@
+#!/bin/sh
+# ============================================================
+#  AppTpv — pre-push hook-a
+#
+#  Pusha egin aurretik testak exekutatzen ditu. Edozein testek
+#  huts eginez gero, pusha blokeatzen da (exit 1).
+#
+#  Aktibatzeko (behin bakarrik):
+#    git config core.hooksPath .githooks
+# ============================================================
+set -eu
+
+errore_irteera() {
+    echo "" >&2
+    echo "===============================================" >&2
+    echo "  PUSHA BLOKEATUTA: testek huts egin dute" >&2
+    echo "  Konpondu testak eta saiatu berriro." >&2
+    echo "===============================================" >&2
+}
+
+if ! command -v dotnet >/dev/null 2>&1; then
+    echo "[pre-push] Errorea: dotnet ez da aurkitu. Instalatu .NET 10 SDK." >&2
+    exit 1
+fi
+
+erroa=$(git rev-parse --show-toplevel)
+proiektua="$erroa/AppTpv/ZerbitzariaTPV.Testak/ZerbitzariaTPV.Testak.csproj"
+
+if [ ! -f "$proiektua" ]; then
+    echo "[pre-push] Errorea: test-proiektua ez da aurkitu: $proiektua" >&2
+    exit 1
+fi
+
+echo "[pre-push] Testak exekutatzen (pusha baino lehen)..."
+
+if ! dotnet test "$proiektua" -c Release --nologo; then
+    errore_irteera
+    exit 1
+fi
+
+echo "[pre-push] Test guztiak ondo. Pusha baimenduta."
