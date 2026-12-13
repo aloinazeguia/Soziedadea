@@ -83,3 +83,24 @@ jobs:
 
       - name: Soluzio osoa konpilatu
         run: dotnet build AppTpv/AppTpv.slnx -c Release --no-restore
+
+  docker:
+    name: Docker irudia (build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Kodea deskargatu
+        uses: actions/checkout@v7
+
+      - name: Buildx prestatu
+        uses: docker/setup-buildx-action@v3
+
+      - name: Irudia eraiki (push gabe)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: apptpv-zerbitzaria:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
