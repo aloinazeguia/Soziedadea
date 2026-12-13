@@ -20,6 +20,7 @@ mahaien mapa eta erreserben zerrenda automatikoki freskatzeko.
 | `docs/PROTOCOLO.md` | TCP protokoloa (gako euskaldunak) |
 | `docs/PLAN.md` | Garapen-plana eta proben frogak |
 | `docs/GITHUB_ACTIONS.md` | **CI, testak eta adar-babesa** |
+| `docs/DOCKER_POSTGRES.md` | **Docker eta PostgreSQL (etorkizunerako)** |
 | `docs/GIDA_TEKNIKOA.md` | **Gida teknikoa** |
 | `docs/GIDA_ADMIN.md` | **Administratzailearen gida** |
 | `docs/GIDA_ERABILTZAILEA.md` | **Erabiltzailearen gida** |
@@ -106,6 +107,20 @@ git config core.hooksPath .githooks
 
 Xehetasunak: [docs/GITHUB_ACTIONS.md](docs/GITHUB_ACTIONS.md).
 
+## Docker
+
+```bash
+# Zerbitzaria SQLite-rekin (datuak tpv-data bolumenean)
+docker compose up --build
+
+# Etorkizunerako PostgreSQL ere abiarazi (oraindik app-ak ez du erabiltzen)
+docker compose --profile postgres up --build
+```
+
+Docker irudiak **zerbitzaria** baino ez du sortzen; WPF bezeroa Windows-en
+exekutatzen da. Xehetasunak eta PostgreSQL-ra migratzeko urratsak:
+[docs/DOCKER_POSTGRES.md](docs/DOCKER_POSTGRES.md).
+
 ## Datu-basea
 
 - Motorra: **SQLite** (`Microsoft.Data.Sqlite`), fitxategia:
@@ -146,6 +161,7 @@ martxan badago, erabili SQLite-ren backup mekanismoa (WAL modua dago aktibatuta)
 
 - [Gida teknikoa](docs/GIDA_TEKNIKOA.md)
 - [GitHub Actions, testak eta adar-babesa](docs/GITHUB_ACTIONS.md)
+- [Docker eta PostgreSQL](docs/DOCKER_POSTGRES.md)
 - [Administratzailearen gida](docs/GIDA_ADMIN.md)
 - [Erabiltzailearen gida](docs/GIDA_ERABILTZAILEA.md)
 - [Aurkezpena: zerbitzuak, prozesuak, hariak eta socketak](docs/AURKEZPENA_ZERBITZUAK_PROZESUAK_HARIAK_SOCKETAK.md)

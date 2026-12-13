@@ -17,12 +17,16 @@ var zerbitzaria = new Thread(TCPZerbitzaria.ZerbitzariHaria.Abiarazi)
 zerbitzaria.Start();
 
 Console.WriteLine("Zerbitzaria martxan. Idatzi 'ITZALI' ixteko.");
-while (true)
+string? lerroa;
+while ((lerroa = Console.ReadLine()) is not null)
 {
-    var lerroa = Console.ReadLine();
-    if (lerroa != null && lerroa.Trim().ToLower() == "ITZALI")
+    if (lerroa.Trim().Equals("ITZALI", StringComparison.OrdinalIgnoreCase))
     {
         Console.WriteLine("Zerbitzaria ixten...");
         Environment.Exit(0);
     }
 }
+
+// stdin itxita badago (adibidez, Docker edukiontzi detached batean),
+// ez jarraitu begizta huts batean CPUa kontsumituz.
+Thread.Sleep(Timeout.Infinite);

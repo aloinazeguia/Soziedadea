@@ -1,0 +1,64 @@
+# ============================================================
+#  AppTpv — Docker Compose
+#
+#  Gaur egun:
+#    docker compose up --build
+#      -> zerbitzaria SQLite-rekin (apptpv-data bolumena)
+#
+#  Etorkizunean PostgreSQL-rekin probatzeko:
+#    docker compose --profile postgres up --build
+#      -> PostgreSQL ere abiarazten da (oraindik app-ak ez du erabiltzen)
+# ============================================================
+name: apptpv
+
+services:
+  zerbitzaria:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: apptpv-zerbitzaria:local
+    container_name: apptpv-zerbitzaria
+    # Programa.cs-ren Console.ReadLine()-ek itxaron dezan; bestela,
+    # detached edukiontzian begizta hutsa egingo luke.
+    stdin_open: true
+    ports:
+      - "5001:5001"
+    volumes:
+      # SQLite fitxategia: /app/data/tpv.db
+      - tpv-data:/app/data
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Madrid
+      # Etorkizunean PostgreSQL erabiltzeko (oraindik kodea ez dago prestatuta):
+      # DATUBASEA_KATEA: "Host=postgres;Port=5432;Database=apptpv;Username=apptpv;Password=aldatu"
+    # depends_on:
+    #   postgres:
+    #     condition: service_healthy
+
+  # ----------------------------------------------------------
+  #  PostgreSQL — etorkizunerako prest, baina oraindik EZ dago
+  #  app-arekin konektatuta. Profil honekin bakarrik abiarazten da:
+  #    docker compose --profile postgres up
+  # ----------------------------------------------------------
+  postgres:
+    image: postgres:17-alpine
+    profiles: ["postgres"]
+    container_name: apptpv-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-apptpv}
+      POSTGRES_USER: ${POSTGRES_USER:-apptpv}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-apptpv_dev}
+    ports:
+      - "5432:5432"
+    volumes:
+      - tpv-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  tpv-data:
+  tpv-postgres:
