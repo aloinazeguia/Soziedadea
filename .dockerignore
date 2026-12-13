@@ -1,0 +1,33 @@
+# Git eta IDE fitxategiak ez dira irudira sartzen.
+.git
+.github
+.githooks
+.gitignore
+.vs
+**/.vs/
+
+# Konpilazio-artefaktuak
+**/bin/
+**/obj/
+**/TestResults/
+**/publish_vm/
+**/publish_vm_x64/
+
+# Datu-base lokalak eta zip paketeak
+**/*.db
+**/*.db-shm
+**/*.db-wal
+AppTpv-cliente-win.zip
+
+# Sistemako zarata
+.DS_Store
+**/.DS_Store
+
+# Ingurumen-fitxategiak (sekretuak)
+.env
+.env.*
+!.env.example
+
+# Dokumentazio handia ez da beharrezkoa irudia eraikitzeko
+AppTpv/docs/
+AppTpv/README.md
